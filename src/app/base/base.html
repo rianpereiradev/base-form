@@ -1,0 +1,60 @@
+<main class="w-full h-dvh flex items-center justify-center">
+  <form
+    [formGroup]="loginForm"
+    (ngSubmit)="onSubmit()"
+    class="w-92 grid grid-cols-1 gap-4 p-12 border-2 bg-amber-50 rounded-md"
+  >
+    <input
+      class="bg-white px-2 py-1 rounded-md"
+      type="email"
+      formControlName="email"
+      placeholder="email@email.com"
+    />
+    @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+      <small class="text-red-500 text-xs">Invalid email</small>
+    }
+
+    <div class="relative w-full">
+      <input
+        class="w-full bg-white px-2 py-1 rounded-md"
+        [type]="hide() ? 'password' : 'text'"
+        formControlName="password"
+        placeholder="Ab%-0ac1Z"
+      />
+      <button (click)="hide.set(!hide())">
+        <mat-icon
+          [fontIcon]="hide() ? 'visibility' : 'visibility_off'"
+          class="absolute top-1 right-1"
+        ></mat-icon>
+      </button>
+    </div>
+
+    @if (loginForm.get('password')?.value && loginForm.get('password')?.errors?.['minlength']) {
+      <small class="text-red-500 text-xs">Password must have at least 8 chacters</small>
+    }
+
+    @if (loginForm.get('password')?.value && loginForm.get('password')?.errors?.['missingLetter']) {
+      <small class="text-red-500 text-xs">Password must have at least one letter</small>
+    }
+
+    @if (loginForm.get('password')?.value && loginForm.get('password')?.errors?.['missingNumber']) {
+      <small class="text-red-500 text-xs">Password must have at least one number</small>
+    }
+
+    @if (
+      loginForm.get('password')?.value && loginForm.get('password')?.errors?.['missingSpecial']
+    ) {
+      <small class="text-red-500 text-xs"
+        >Password must have at least one special character/simbol</small
+      >
+    }
+
+    <button
+      type="submit"
+      [disabled]="loginForm.invalid"
+      class="bg-gray-500 cursor-pointer text-white ease-in-out transition-all duration-500 hover:bg-gray-400 disabled:bg-gray-300 px-2 py-1 rounded-md"
+    >
+      Login
+    </button>
+  </form>
+</main>
