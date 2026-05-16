@@ -1,0 +1,19 @@
+<main class="w-full h-dvh flex justify-center items-center bg-white">
+  @if (user) {
+    <div class="flex flex-col justify-center items-center p-6 gap-4 bg-lime-50 rounded-xl">
+      <div class="flex justify-center items-center gap-4">
+        <div class="flex justify-start items-start flex-col">
+          <span><strong>Name:</strong> {{ user.name }}</span>
+          <span><strong>Email:</strong> {{ user.email }}</span>
+        </div>
+        <img [src]="user.picture" [alt]="user.name" width="56" class="rounded-full" />
+      </div>
+      <button
+        (click)="logOut()"
+        class="self-end cursor-pointer px-4 py-2 rounded-md bg-slate-700 hover:bg-slate-600 text-white"
+      >
+        Log out
+      </button>
+    </div>
+  }
+</main>

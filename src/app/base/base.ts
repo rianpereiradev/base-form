@@ -1,16 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { FormValidator } from '../validators/form-validator/form-validator.validator';
 import { MatIcon } from '@angular/material/icon';
+import { Login } from '../auth/login/login';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-base',
-  imports: [ReactiveFormsModule, MatIcon],
+  imports: [ReactiveFormsModule, MatIcon, Login],
   templateUrl: './base.html',
   styleUrl: './base.css',
 })
-export class Base {
+export class Base implements OnInit {
+  user: any;
   private formValidator = new FormValidator();
+
+  constructor(private router: Router) {}
 
   hide = signal(true);
   loginForm = new FormGroup({
@@ -30,5 +35,13 @@ export class Base {
     }
 
     console.log(this.loginForm.value);
+  }
+
+  ngOnInit(): void {
+    this.user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (this.user?.email) {
+      this.router.navigate(['/user'], {});
+    }
   }
 }
